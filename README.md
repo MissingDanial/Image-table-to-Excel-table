@@ -6,8 +6,7 @@
 
 - 读取指定文件夹中的签到表图片  
 - 使用 OpenCV 做简单预处理（灰度化 + 自适应二值化）  
-- 使用 Tesseract OCR 识别其中的文字  
-- 按「一行文本 ≈ 一条签到记录」解析  
+- 使用 Tesseract OCR 识别其中的文字   
 - 整理为结构化数据后导出为 `Excel` 文件
 
 ---
@@ -60,26 +59,7 @@ pip install -r requirements.txt
 - `tesseract_cmd`：Tesseract 可执行文件路径
 - `output_excel`：输出 Excel 文件路径（默认 `output/signin.xlsx`）
 
-示例：
-
-```python
-image_folder = "photos"  # 存放签到照片的文件夹
-
-# 如果已配置到系统 PATH，可设为 None
-tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-
-output_excel = "output/signin.xlsx"
-```
-
-根据你的实际安装路径/目录名称进行修改即可。
-
 ### 3. 运行脚本
-
-在项目根目录执行：
-
-```bash
-python main.py
-```
 
 程序会：
 
@@ -92,27 +72,6 @@ python main.py
 
 ---
 
-## 识别与解析逻辑（简要说明）
-
-- **预处理**：  
-  使用 OpenCV 将图片灰度化，并做自适应阈值二值化，增强文本对比度，提升 OCR 效果。
-
-- **文字识别**：  
-  使用 `pytesseract` 调用 Tesseract，对整张图进行文字识别（`--psm 6` 模式，适合规则排版的文本/表格）。
-
-- **文本解析**：  
-  - 默认假设每一行文本对应一条签到记录  
-  - 按空白字符拆分行内字段（如：姓名、编号、电话、部门、时间等）  
-  - 过滤掉过短/疑似噪声的行
-
-- **结构化为表格**：  
-  - 默认最多保留 5 列字段：`姓名`、`编号`、`电话`、`部门`、`签到时间`  
-  - 不足列数自动用空字符串补齐  
-  - 使用 `pandas` 生成 DataFrame 并导出 Excel
-
-> 不同单位/场景的签到表格式可能会有差异，如有需要，你可以在 `parse_signin_text_to_rows` 和 `normalize_rows` 函数中定制更精细的解析规则。
-
----
 
 ## 常见问题
 
@@ -128,28 +87,5 @@ python main.py
 - 检查是否正确安装 Tesseract-OCR  
 - 检查 `tesseract_cmd` 是否填写了正确的绝对路径  
 - 或者确认已经将安装目录加入了系统 `PATH` 环境变量
-
----
-
-## 推送到 GitHub 仓库
-
-你可以将本项目推送到 GitHub 仓库  
-`https://github.com/MissingDanial/Image-table-to-Excel-table.git`。
-
-在项目根目录（本地）依次执行以下命令：
-
-```bash
-git init
-git add .
-git commit -m "Init: image table to Excel tool"
-
-git branch -M main
-git remote add origin https://github.com/MissingDanial/Image-table-to-Excel-table.git
-git push -u origin main
-```
-
-> 如果该远程仓库已经存在历史记录，可以根据需要先 `git pull` 或在 GitHub 上确认仓库是空仓（当前仓库显示为空仓，参考：`https://github.com/MissingDanial/Image-table-to-Excel-table`）。
-
-推送成功后，你就可以在 GitHub 上看到完整的项目代码与说明文档。
 
 
